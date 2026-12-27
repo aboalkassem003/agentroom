@@ -1,0 +1,6 @@
+[workspace]
+resolver = "3"
+members = ["crates/shared", "crates/server", "crates/web"]
+# The web crate targets WebAssembly and is built by Trunk, so plain `cargo build` /
+# `cargo test` at the root only build the native crates.
+default-members = ["crates/shared", "crates/server"]

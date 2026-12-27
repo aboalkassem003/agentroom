@@ -1,0 +1,11 @@
+# Local MongoDB for development and integration tests.
+services:
+  mongo:
+    image: mongo:7
+    container_name: agentroom-mongo
+    ports:
+      - "127.0.0.1:27027:27017"
+    volumes:
+      - agentroom-mongo-data:/data/db
+volumes:
+  agentroom-mongo-data:

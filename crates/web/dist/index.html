@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#14161c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>AgentRoom</title>
+    <!-- data-wasm-opt="0": binaryen's wasm-opt pass is optional and is skipped here because
+         its prebuilt binary could not be downloaded in the build environment. Set it back to
+         "z" (smaller release wasm) once wasm-opt / binaryen is available. -->
+    
+<script type="module">
+import init, * as bindings from '/agentroom-web-dd5fb1e4e2ece575.js';
+
+window.wasmBindings = bindings;
+
+let wasm;
+try {
+
+    wasm = await init({ module_or_path: '/agentroom-web-674f42990a6b28f2_bg.wasm' });
+} catch (error) {
+    dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
+    throw error;
+}
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    <link rel="stylesheet" href="/style-4fefe828bb28f230.css" integrity="sha384-TfP/mp0aik0uGTZq802vDopIO+ASfL1/5ZJ+h82Ok2uQR5/ypF9P203AzoQZ9npH"/>
+    
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <script>
+        // Offline shell + "Install app" support. API calls are never cached (see sw.js).
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
+        }
+    </script>
+<link rel="modulepreload" href="/agentroom-web-dd5fb1e4e2ece575.js" crossorigin="anonymous" integrity="sha384-Owbi0HxPkk5/Zj2/bPHR/LzoFxtwFqNWiDmziz2MjVBrw236bFeafj9wwr2TOh+6"><link rel="preload" href="/agentroom-web-674f42990a6b28f2_bg.wasm" crossorigin="anonymous" integrity="sha384-XKSYmYvj6oMbgUvN5sDDsi0FlM19if4BPU0UuEy4RAF7BOjb4Eg3SGenHNvkA+4J" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>
